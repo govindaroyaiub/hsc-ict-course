@@ -28,11 +28,20 @@ export const chapters: Chapter[] = [
     ]
   },
   {
-    id: 'network', no: 2, soon: true,
+    id: 'network', no: 2,
     en: 'Data communication & networks', bn: 'ডেটা কমিউনিকেশন ও কম্পিউটার নেটওয়ার্ক',
-    blurbEn: 'Transmission methods and modes, media, wireless systems, topologies, cloud and the OSI model.',
-    blurbBn: 'ডেটা ট্রান্সমিশন পদ্ধতি ও মোড, মাধ্যম, ওয়্যারলেস, নেটওয়ার্ক টপোলজি, ক্লাউড ও OSI মডেল।',
-    lessons: []
+    blurbEn: 'Bandwidth, transmission methods and modes, cables and fibre, Wi-Fi to 5G, devices, topologies and the cloud.',
+    blurbBn: 'ব্যান্ডউইথ, ট্রান্সমিশন পদ্ধতি ও মোড, ক্যাবল ও ফাইবার, ওয়াই-ফাই থেকে 5G, ডিভাইস, টপোলজি ও ক্লাউড।',
+    lessons: [
+      { id: 'basics', en: 'Data communication & transmission methods', bn: 'ডেটা কমিউনিকেশন ও ট্রান্সমিশন পদ্ধতি', C: n(() => import('./net/Basics')) },
+      { id: 'modes', en: 'Transmission modes', bn: 'ডেটা ট্রান্সমিশন মোড', C: n(() => import('./net/Modes')) },
+      { id: 'media', en: 'Communication media', bn: 'ডেটা কমিউনিকেশন মাধ্যম', C: n(() => import('./net/Media')) },
+      { id: 'wireless', en: 'Wireless & mobile communication', bn: 'তারবিহীন ও মোবাইল যোগাযোগ', C: n(() => import('./net/Wireless')) },
+      { id: 'network', en: 'Computer networks & devices', bn: 'কম্পিউটার নেটওয়ার্ক ও ডিভাইস', C: n(() => import('./net/Network')) },
+      { id: 'topology', en: 'Network topology', bn: 'নেটওয়ার্ক টপোলজি', C: n(() => import('./net/Topology')) },
+      { id: 'cloud', en: 'Cloud computing', bn: 'ক্লাউড কম্পিউটিং', C: n(() => import('./net/Cloud')) },
+      { id: 'practice', en: 'Practice', bn: 'অনুশীলন', C: n(() => import('./net/Practice')) }
+    ]
   },
   {
     id: 'numbers', no: 3,
