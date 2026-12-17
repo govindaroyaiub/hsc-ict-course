@@ -94,8 +94,8 @@ label.f{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
 .eyebrow-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ln);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700;color:var(--g2);margin-bottom:18px;box-shadow:0 6px 16px -12px #2b7d6060}
 .eyebrow-pill i{width:8px;height:8px;border-radius:50%;background:#3d9a78;box-shadow:0 0 0 4px #3d9a7826}
 .hero h1{font-size:clamp(36px,5vw,66px);line-height:1.08;margin-bottom:20px;letter-spacing:-.02em}
-.rot{display:block;height:1.2em;overflow:hidden;margin-top:4px}
-.rot-w{display:inline-block;color:var(--g2);background:linear-gradient(transparent 60%,var(--y) 60%);padding:0 4px;animation:rotin .5s cubic-bezier(.2,.8,.2,1)}
+.rot{display:block;line-height:1.4;padding:.14em 0 .22em;margin:-.06em 0 -.12em;overflow:hidden}
+.rot-w{display:inline-block;line-height:1.4;color:var(--g2);background:linear-gradient(transparent 60%,var(--y) 60%);padding:0 4px;animation:rotin .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes rotin{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
 .hero .lede{font-size:clamp(17px,1.6vw,19px);max-width:54ch;margin-bottom:24px}
 .btn.big{box-shadow:0 12px 24px -14px #2b7d6099}
