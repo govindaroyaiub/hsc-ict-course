@@ -31,10 +31,10 @@ export default function Home() {
               <Rotator words={t('binary|logic gates|HTML|truth tables|2\'s complement', 'বাইনারি দিয়ে|লজিক গেট দিয়ে|HTML দিয়ে|সত্যক সারণি দিয়ে|২ এর পূরক দিয়ে').split('|')} />
             </h1>
             <p className="lede">{t('Every lesson has a working tool. Convert numbers with the full exam working, flip gates and watch the signal flow, write HTML that becomes a website as you type.', 'প্রতিটি পাঠে আছে কাজের টুল। পরীক্ষার মতো পূর্ণ ধাপে সংখ্যা রূপান্তর, গেট চালু করে সিগন্যালের প্রবাহ দেখা, আর HTML লিখতে লিখতেই ওয়েবসাইট।')}</p>
-            <div className="row">
+            <div className="hero-cta">
               {lastCh && lastL
-                ? <Link className="btn big" to={`/${lastCh.id}/${lastL.id}`}>{t('Continue', 'চালিয়ে যাও')}: {t(lastL.en, lastL.bn)} →</Link>
-                : <Link className="btn big" to="/numbers">{t('Start learning', 'শেখা শুরু করো')} →</Link>}
+                ? <Link className="btn big" to={`/${lastCh.id}/${lastL.id}`} title={t(lastL.en, lastL.bn)}>{t('Continue', 'চালিয়ে যাও')} →</Link>
+                : <Link className="btn big" to="/ict">{t('Start new', 'নতুন শুরু করো')} →</Link>}
               <Link className="btn big ghost-light" to="/simulator">{t('Build a website', 'ওয়েবসাইট বানাও')}</Link>
             </div>
             <ul className="checks">
