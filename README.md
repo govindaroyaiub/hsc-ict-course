@@ -10,20 +10,15 @@ Interactive HSC ICT (Bangladesh) course as an installable PWA. Each lesson is bu
 | 2 | Data communication & networks | `src/net/` | done (8 lessons) |
 | 3 | Number systems & digital devices | `src/numbers/` | done (12 lessons) |
 | 4 | Web design & HTML | `src/web/` | done (10 lessons + `/simulator`) |
-| 5 | Programming with Python | — | **leftover** (`soon: true`) |
+| 5 | Programming with Python | `src/python/` | done (12 lessons, Python on Pyodide) |
 | 6 | Database management system | `src/db/` | done (9 lessons, SQL on sql.js) |
 
 ## Leftovers
 
-### Chapter 5: Python (desktop)
-- Plan: run real Python in the browser with **Pyodide**, lazy-loaded only on this chapter because it is about 10 MB.
-- Topics: algorithm, flowchart (drag-and-build), pseudocode, trace table, variables and types, operators, if/else, loops, lists, functions, file I/O.
-- Ideas: a flowchart that animates step by step, a trace table that fills itself in as the code runs, and a practice MCQ bank.
-- Mark the chapter `desktop: true` (already set) because the code editor needs a keyboard.
-
 ### Small things
 - Re-check the last Chapter 2 CSS fixes on screen (sort-button wrapping, hub/switch SVG size, cloud bar colour). Also open Chapter 2's Practice lesson, which was never checked.
 - Confirm that Vercel is connected and deploys on each push to `main`.
+- Fee and tariff figures in lessons (bKash 1.85% cash-out, 5 Tk send money, electricity slabs) are labelled as examples; re-check them if real rates are wanted.
 - Optional: add a dark-mode toggle. The current design is light only (`color-scheme: light`).
 
 ## Run locally (Docker, no Node on host)
@@ -46,7 +41,7 @@ Push to `main` and Vercel builds it. Vercel detects Vite automatically and serve
 
 ## Stack
 
-Vite 8, React 19, TypeScript, react-router-dom 7, vite-plugin-pwa (autoUpdate, offline precache), CodeMirror (HTML/CSS/SQL editor), sql.js (SQLite as WASM, lazy-loaded in chapter 6), fonts from @fontsource (Manrope, Hind Siliguri, JetBrains Mono).
+Vite 8, React 19, TypeScript, react-router-dom 7, vite-plugin-pwa (autoUpdate, offline precache), CodeMirror (HTML/CSS/SQL editor), sql.js (SQLite as WASM, lazy-loaded in chapter 6), Pyodide (Python 3.14 as WASM in a Web Worker, chapter 5), fonts from @fontsource (Manrope, Hind Siliguri, JetBrains Mono).
 
 ## Code map
 
@@ -63,6 +58,8 @@ src/
     num.ts logic.ts  number-base and boolean helpers
   ict/kit.tsx        shared games: SortGame, Flips, Scenarios, McqQuiz, bd()
   ict/ net/ numbers/ web/ db/   one file per lesson
+  python/PyLab.tsx   Python editor: Run/Stop, Input box for input(), auto trace table, error hints, auto-checked tasks
+  python/worker.ts py.ts  Pyodide in a worker; an endless loop is killed after 5 s and Python restarts
   db/data.ts sql.ts  sample board-result DB + sql.js loader; db/SqlLab.tsx = SQL editor with auto-checked tasks
 public/              icons ("12 ICT"), apple-touch-icon
 ```
@@ -74,9 +71,14 @@ public/              icons ("12 ICT"), apple-touch-icon
 3. Reuse `ict/kit.tsx` for sort games, flip cards, scenarios and the MCQ practice (`<McqQuiz bank={…} id="python" />`).
 4. Write every visible string in both languages: `t('English', 'বাংলা')` or `<T en={…} bn={…} />`. Show numbers in Bangla text with `bd(n)`.
 
+## Python runtime (chapter 5)
+
+Pyodide files (~13 MB) are not bundled: a small Vite plugin in `vite.config.ts` serves them from `node_modules/pyodide` at `/pyodide/` in dev and copies them to `dist/pyodide/` on build. They are left out of the install precache and cached on first use (`CacheFirst`, cache `pyodide-v<version>`). When upgrading `pyodide`, bump that cache name.
+
 ## Conventions
 
 - Bangla is the default language. Every piece of UI text needs both languages.
+- Tie every lesson to real-life Bangladeshi examples (board results, NID, bKash, hospital, Daraz, railway).
 - Use only light, subtle colours. Do not add dark backgrounds.
 - Animation must respect `prefers-reduced-motion` (`useTick` already does).
 - Chapters that need a keyboard (4, 5, 6) set `desktop: true`. Everything else must work on a phone.

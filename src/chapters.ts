@@ -82,11 +82,24 @@ export const chapters: Chapter[] = [
     ]
   },
   {
-    id: 'python', no: 5, soon: true,
+    id: 'python', no: 5, desktop: true,
     en: 'Programming with Python', bn: 'প্রোগ্রামিং ভাষা (পাইথন)',
-    blurbEn: 'Algorithms, flowcharts, trace tables, then real Python in the browser: loops, lists, functions, files.',
-    blurbBn: 'অ্যালগরিদম, ফ্লোচার্ট, ট্রেস টেবিল, তারপর ব্রাউজারে আসল পাইথন: লুপ, লিস্ট, ফাংশন, ফাইল।',
-    desktop: true, lessons: []
+    blurbEn: 'Algorithms, flowcharts, trace tables, then real Python in the browser: GPA calculators, bKash bills, loops, lists, functions, files.',
+    blurbBn: 'অ্যালগরিদম, ফ্লোচার্ট, ট্রেস টেবিল, তারপর ব্রাউজারে আসল পাইথন: GPA ক্যালকুলেটর, বিকাশ বিল, লুপ, লিস্ট, ফাংশন, ফাইল।',
+    lessons: [
+      { id: 'concepts', en: 'Programs & programming languages', bn: 'প্রোগ্রাম ও প্রোগ্রামিং ভাষা', C: n(() => import('./python/Concepts')) },
+      { id: 'thinking', en: 'Computational thinking & IPO', bn: 'কম্পিউটেশনাল থিংকিং ও IPO মডেল', C: n(() => import('./python/Thinking')) },
+      { id: 'flowchart', en: 'Algorithm & flowchart', bn: 'অ্যালগরিদম ও ফ্লোচার্ট', C: n(() => import('./python/Flowchart')) },
+      { id: 'trace', en: 'Pseudocode & trace table', bn: 'সুডোকোড ও ট্রেস টেবিল', C: n(() => import('./python/Trace')) },
+      { id: 'basics', en: 'First program, variables & input/output', bn: 'প্রথম প্রোগ্রাম, ভেরিয়েবল ও ইনপুট/আউটপুট', C: n(() => import('./python/Basics')) },
+      { id: 'operators', en: 'Operators & expressions', bn: 'অপারেটর ও এক্সপ্রেশন', C: n(() => import('./python/Operators')) },
+      { id: 'decisions', en: 'Decisions: if, elif, else', bn: 'সিদ্ধান্ত: if, elif, else', C: n(() => import('./python/Decisions')) },
+      { id: 'loops', en: 'Loops', bn: 'লুপ', C: n(() => import('./python/Loops')) },
+      { id: 'data', en: 'List, tuple, string, dict & set', bn: 'লিস্ট, টাপল, স্ট্রিং, ডিকশনারি ও সেট', C: n(() => import('./python/Data')) },
+      { id: 'functions', en: 'Functions', bn: 'ফাংশন', C: n(() => import('./python/Functions')) },
+      { id: 'files', en: 'Files', bn: 'ফাইল', C: n(() => import('./python/Files')) },
+      { id: 'practice', en: 'Practice', bn: 'অনুশীলন', C: n(() => import('./python/Practice')) }
+    ]
   },
   {
     id: 'database', no: 6, desktop: true,

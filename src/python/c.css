@@ -1,0 +1,100 @@
+/* chapter 5, lessons 1-4 (Concepts, Thinking, Flowchart, Trace). Every class starts with c5- */
+
+/* language ladder */
+.c5-scale{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:13.5px;color:var(--sl)}
+.c5-scale .bar{flex:1;height:10px;margin:0}
+.c5-code{margin:10px 0;font:500 15px/1.7 var(--mono);background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.c5-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.c5-kv div{border:1px solid var(--ln);border-radius:12px;padding:10px 14px}
+.c5-kv b{display:block;font-size:13px;color:var(--sl)}
+
+/* translator simulator */
+.c5-lines{list-style:none;margin:10px 0;padding:0;font:500 15px/1.6 var(--mono);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.c5-lines li{display:flex;gap:12px;padding:6px 12px;border-bottom:1px solid var(--ln);align-items:baseline}
+.c5-lines li:last-child{border-bottom:0}
+.c5-lines li i{font-style:normal;color:var(--sl);width:18px;flex:none;text-align:right}
+.c5-lines li span{flex:1}
+.c5-lines li em{font:600 13px var(--font);font-style:normal;flex:none}
+.c5-lines li.ok{background:var(--mint)}
+.c5-lines li.ok em{color:var(--g2)}
+.c5-lines li.bad{background:#fdf3f2}
+.c5-lines li.bad em{color:var(--r)}
+.c5-lines li.skip{color:var(--sl)}
+.c5-con{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;font:500 14.5px/1.6 var(--mono);min-height:48px;white-space:pre-wrap}
+.c5-con .bad{color:var(--r)}
+.c5-con .ok{color:var(--g2)}
+.c5-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.c5-chk{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;min-height:44px}
+.c5-chk input{width:20px;height:20px;accent-color:var(--g)}
+
+/* decomposition tree */
+.c5-tree{list-style:none;margin:6px 0;padding:0 0 0 18px;border-left:2px solid var(--ln)}
+.c5-tree.root{padding-left:0;border-left:0}
+.c5-tree li{margin:6px 0}
+.c5-tree button{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:4px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);font-weight:600;cursor:pointer;text-align:left}
+.c5-tree button.par{background:var(--mint);border-color:#bfe0d1}
+.c5-tree .leaf{display:inline-block;padding:6px 14px;border:1px dashed var(--ln);border-radius:10px;font-size:15px}
+
+/* IPO machine */
+.c5-ipo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:stretch;margin-top:10px}
+@media(max-width:760px){.c5-ipo{grid-template-columns:minmax(0,1fr)}}
+.c5-ipo>div{border:2px solid var(--ln);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.c5-ipo h4{margin:0 0 8px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--sl)}
+.c5-ipo .i{border-color:#9fd3bd}.c5-ipo .p{border-color:#ffd970;background:color-mix(in srgb,var(--y) 14%,var(--bg))}.c5-ipo .o{border-color:#9fbfe9}
+.c5-ipo ol{margin:0;padding-left:20px;font-size:14.5px}
+.c5-ipo .big{font:800 26px var(--mono);color:var(--g2);display:block;margin:4px 0}
+.c5-fld{display:block;margin-bottom:10px;font-size:14px}
+.c5-fld span{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.c5-fld input[type=range]{width:100%;accent-color:var(--g)}
+
+/* flowchart */
+.c5-fc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.c5-fc{grid-template-columns:minmax(0,1fr)}}
+.c5-fc svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+.c5-n path,.c5-n rect,.c5-n polygon{fill:#fff;stroke:#9aa8a2;stroke-width:1.6}
+.c5-n text{font:600 11.5px var(--font);fill:var(--ink)}
+.c5-n.m text{font-family:var(--mono);font-size:11px}
+.c5-n.cur rect,.c5-n.cur polygon{fill:var(--y);stroke:#c99a00;stroke-width:2.4}
+.c5-n.seen rect,.c5-n.seen polygon{fill:var(--mint);stroke:var(--g)}
+.c5-e{fill:none;stroke:#b6c2bd;stroke-width:1.6}
+.c5-e.on{stroke:var(--g);stroke-width:2.6}
+.c5-el{font:700 11px var(--font);fill:var(--sl)}
+.c5-ar{fill:#b6c2bd}
+.c5-side .c5-con{min-height:70px}
+.c5-vars{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.c5-vars div{border:2px solid var(--ln);border-radius:10px;padding:4px 12px;font:600 14px var(--mono)}
+.c5-vars div.ch{border-color:#e0b100;background:color-mix(in srgb,var(--y) 35%,transparent)}
+.c5-inp{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.c5-inp label{display:flex;flex-direction:column;font-size:13.5px;font-weight:600;color:var(--sl)}
+.c5-inp input{width:120px;min-height:40px;font:600 15px var(--mono);border:2px solid var(--ln);border-radius:10px;padding:4px 10px}
+@media(prefers-reduced-motion:no-preference){.c5-n rect,.c5-n polygon,.c5-e{transition:fill .25s,stroke .25s}}
+
+/* symbol legend */
+.c5-sym{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.c5-sym div{border:1px solid var(--ln);border-radius:12px;padding:10px;text-align:center}
+.c5-sym svg{width:110px;height:50px;display:block;margin:0 auto 6px}
+.c5-sym svg *{fill:#fff;stroke:var(--g);stroke-width:2}
+.c5-sym svg .ah{fill:var(--g);stroke:none}
+.c5-sym b{display:block;font-size:15px}
+.c5-sym small{color:var(--sl);font-size:13px}
+
+/* order game */
+.c5-ord{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.c5-ord{grid-template-columns:minmax(0,1fr)}}
+.c5-ord h4{margin:0 0 6px;font-size:14px;color:var(--sl)}
+.c5-ord ol{margin:0;padding-left:22px;min-height:40px}
+.c5-ord li{margin:4px 0}
+.c5-ord .pool{display:flex;flex-direction:column;gap:6px}
+.c5-ord .pool button{min-height:42px;text-align:left;padding:6px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--pn);cursor:pointer;font-weight:600}
+.c5-ord li.bad{color:var(--r);font-weight:700}
+.c5-ord li.ok{color:var(--g2);font-weight:700}
+
+/* trace game */
+.c5-tg table.t td{padding:4px 8px}
+.c5-tg input{width:76px;min-height:36px;text-align:center;font:600 15px var(--mono);border:2px solid var(--ln);border-radius:8px;padding:2px 6px}
+.c5-tg input.ok{border-color:var(--g);background:var(--mint)}
+.c5-tg input.bad{border-color:var(--r);background:#fdf3f2}
+.c5-tg td.given{font:600 15px var(--mono);color:var(--sl)}
+.c5-tgw{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1100px){.c5-tgw{grid-template-columns:minmax(0,1fr)}}
+.c5-tg .tscroll table.t{min-width:0;width:auto}

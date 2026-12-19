@@ -1,0 +1,52 @@
+/* chapter 5, lessons: data structures, functions, files, practice */
+.el-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.el-cell{min-width:86px;flex:1 1 86px;border:2px solid var(--ln);border-radius:10px;padding:6px 8px;text-align:center;background:var(--bg);transition:background .2s,border-color .2s}
+.el-cell b{display:block;font:600 14px var(--font);overflow-wrap:anywhere}
+.el-cell small{display:block;font:600 12px var(--mono);color:var(--sl)}
+.el-cell.on{border-color:var(--g);background:var(--mint)}
+.el-cell.on small{color:var(--g2)}
+.el-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0}
+.el-ctl label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14.5px}
+.el-ctl input[type=range]{width:140px;accent-color:var(--g)}
+.el-code{font:600 17px var(--mono);background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-wrap:anywhere}
+.el-code .r{color:var(--g2)}
+.el-code .x{color:var(--r)}
+.ek-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin:10px 0}
+.ek-grid button{min-height:44px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);cursor:pointer;font-weight:700}
+.ek-grid button[aria-pressed=true]{border-color:var(--g);background:var(--mint);color:var(--g2)}
+.ek-grid button.miss{border-style:dashed;color:var(--sl)}
+.fm{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin:12px 0}
+@media(max-width:640px){.fm{grid-template-columns:1fr}.fm .arrow{transform:rotate(90deg);justify-self:center}}
+.fm-box{border:2px solid var(--ln);border-radius:12px;padding:10px 12px;text-align:center;background:var(--pn)}
+.fm-box.fn{border-color:var(--g);background:var(--mint)}
+.fm-box b{display:block;font:700 20px var(--mono)}
+.fm-box small{color:var(--sl);font-size:13px}
+.sc-code{font:500 15px/1.9 var(--mono);background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 0;margin:0}
+.sc-code div{padding:0 12px;white-space:pre}
+.sc-code div.on{background:color-mix(in srgb,var(--y) 55%,transparent)}
+.sc-frames{display:flex;flex-wrap:wrap;gap:10px}
+.sc-frame{flex:1 1 180px;border:2px solid var(--ln);border-radius:12px;padding:8px 12px}
+.sc-frame.loc{border-color:var(--g);background:var(--mint)}
+.sc-frame.gone{opacity:.45;border-style:dashed}
+.sc-frame h4{margin:0 0 6px;font-size:14px;color:var(--sl)}
+.sc-frame p{margin:2px 0;font:600 15px var(--mono)}
+.fmode{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.fmode pre{margin:4px 0 0;min-height:96px;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font:14px/1.6 var(--mono);white-space:pre-wrap}
+.fmode .bad{color:var(--r);font-weight:700}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:12px 0}
+.pipe div{flex:1 1 120px;border:2px solid var(--ln);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.pipe div b{display:block;font-size:14px;color:var(--g2)}
+.pipe div code{font-size:12.5px}
+.prob{border:1px solid var(--ln);border-radius:16px;padding:clamp(14px,2.4vw,24px);margin:18px 0}
+.prob h3{margin-top:0}
+.prob ol{margin:6px 0;padding-left:22px}
+.rv{margin:10px 0}
+.rv>button{min-height:40px}
+.rv-body{margin-top:8px;border-left:4px solid var(--g);background:var(--pn);border-radius:0 10px 10px 0;padding:10px 14px}
+.fc{display:flex;flex-direction:column;align-items:center;gap:0;margin:8px 0}
+.fc span{display:block;padding:6px 14px;border:2px solid var(--ink);background:var(--bg);font-size:14px;text-align:center;max-width:280px}
+.fc span.o{border-radius:999px}
+.fc span.io{transform:skewX(-14deg)}
+.fc span.io i{display:inline-block;transform:skewX(14deg);font-style:normal}
+.fc span.d{border-color:#c79a00;background:#fff8e0}
+.fc em{display:block;height:14px;border-left:2px solid var(--ink);font-style:normal}
