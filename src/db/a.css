@@ -1,0 +1,69 @@
+/* ch6 lessons 1,2,3,5: Intro, Keys, Relations, SortIndex */
+
+/* Intro: paper register race */
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:8px 0}
+.rg-p{min-height:52px;border:1px solid var(--ln);border-radius:8px;background:#fbf8ef;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:var(--sl);padding:4px}
+.rg-p:disabled{cursor:default}
+.rg-p.open{background:var(--pn);color:var(--ink)}
+.rg-p.open small{font-size:11.5px;color:var(--sl);line-height:1.2;text-align:center}
+.rg-p.hit{background:var(--mint);border-color:var(--g);color:var(--g2);font-weight:700}
+
+/* Intro: table anatomy */
+table.anat button,.fk .rowb,.rowb{background:none;border:0;padding:4px 6px;font:inherit;color:inherit;cursor:pointer;border-radius:6px;min-height:32px}
+table.anat th button{font-weight:700;color:var(--g2);text-decoration:underline dotted}
+table.anat th button.on{background:var(--y);color:var(--yi)}
+table.anat td{cursor:pointer;transition:background .15s}
+table.anat td.fld{background:color-mix(in srgb,var(--y) 45%,transparent)}
+table.anat tr.rec td{background:var(--mint)}
+table.anat td.cell{background:var(--y);color:var(--yi);font-weight:700;outline:2px solid #e0a300;outline-offset:-2px}
+
+/* Keys: key picker */
+table.kp th.pk{background:var(--mint);color:var(--g2)}
+table.kp td.pk{font-weight:700}
+table.kp tr.dup td{background:#fdf3f2}
+table.kp tr.dup td.pk{color:var(--r)}
+table.kp tr.emp td{background:#fff8e6}
+table.fk tr.on td{background:var(--mint);font-weight:700}
+.rowb{color:var(--g2);text-decoration:underline dotted;font-family:var(--mono)}
+
+/* Relations */
+.pills button small{font-weight:500;opacity:.8}
+.rel-svg{width:100%;max-width:560px;display:block;margin:10px auto}
+.rel-h{font:700 13px var(--font);fill:var(--sl)}
+.rn{cursor:pointer}
+.rn rect{fill:var(--pn);stroke:var(--ln);stroke-width:1.5;transition:fill .15s}
+.rn text{font:600 13px var(--font);fill:var(--ink);pointer-events:none}
+.rn:hover rect,.rn:focus-visible rect{stroke:var(--g)}
+.rn:focus{outline:none}
+.rn.on rect{fill:var(--y);stroke:#e0a300}
+.rn.hot rect{fill:var(--mint);stroke:var(--g)}
+.rl{stroke:#c7d3cd;stroke-width:1.6;transition:stroke .15s,opacity .15s}
+.rl.lit{stroke:var(--g);stroke-width:3}
+.rl.dim{opacity:.25}
+.er-svg{width:100%;max-width:560px;display:block;margin:6px auto}
+.er-svg line{stroke:var(--sl);stroke-width:1.4}
+.er-svg text{font:600 13px var(--font);fill:var(--ink)}
+.er-e{fill:var(--mint);stroke:var(--g);stroke-width:2}
+.er-a{fill:var(--bg);stroke:var(--sl);stroke-width:1.4}
+.er-r{fill:#fff8e6;stroke:#e0a300;stroke-width:2}
+.er-svg .er-t{font-weight:800;fill:var(--g2)}
+.er-svg .er-k{text-decoration:underline;font-weight:800}
+.er-svg .er-s{font-size:12px}
+.er-svg .er-c{font:800 15px var(--mono);fill:var(--r)}
+.er-key .chip b{font-size:18px}
+
+/* SortIndex */
+.ix-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;align-items:start}
+@media(max-width:700px){.ix-wrap{grid-template-columns:minmax(0,1fr)}}
+.ix{border:2px dashed var(--g);border-radius:12px;padding:8px 10px;background:var(--mint)}
+.ix table.t{background:var(--bg)}
+.ix tr.on td,.sx-r.on td{background:var(--y);color:var(--yi);font-weight:700}
+.sx-r td{transition:background .2s}
+.sx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+.sx span{font:600 13px var(--mono);text-align:center;border:1px solid var(--ln);border-radius:6px;padding:6px 2px;background:var(--bg);transition:opacity .2s,background .2s}
+.sx span.gone{opacity:.3}
+.sx span.cur{background:var(--y);color:var(--yi);border-color:#e0a300}
+.sx span.hit{background:var(--g);color:#fff;border-color:var(--g)}
+
+@media(prefers-reduced-motion:reduce){table.anat td,.rn rect,.rl,.sx-r td,.sx span{transition:none}}
+.tscroll table.t.small{min-width:0}

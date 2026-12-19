@@ -1,0 +1,48 @@
+/* chapter 6 lessons: security, RDBMS, NoSQL, practice */
+.cy-msgs{margin-bottom:10px}
+.cy-strip{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0;font:600 14px var(--mono)}
+.cy-strip span{display:inline-grid;grid-template-rows:auto auto;text-align:center;border:1px solid var(--ln);border-radius:6px;min-width:26px;padding:2px 3px;background:var(--pn)}
+.cy-strip span i{font-style:normal;color:var(--g2);border-top:1px dashed var(--ln)}
+.cy-box{display:grid;gap:4px;margin:8px 0}
+.cy-box small{color:var(--sl);font-size:13px;font-weight:700}
+.cy-box code{font-size:17px;padding:6px 10px;letter-spacing:.06em;overflow-wrap:anywhere}
+.cy-ok{color:var(--g2);font-weight:700}
+.cy-bad{color:var(--r);font-weight:700}
+
+.tx-acc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.tx-acc div{border:2px solid var(--ln);border-radius:12px;padding:10px 12px;text-align:center;background:var(--bg);transition:border-color .3s,background .3s}
+.tx-acc div.chg{border-color:var(--g);background:var(--mint)}
+.tx-acc div.lost{border-color:var(--r);background:#fdf3f2}
+.tx-acc b{display:block;font:800 22px var(--mono)}
+.tx-acc span{font-size:13px;color:var(--sl)}
+.tx-steps{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.tx-steps li{border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font:500 14px var(--mono);color:var(--sl);background:var(--bg)}
+.tx-steps li.now{border-color:var(--g);color:var(--ink);background:var(--mint);font-weight:700}
+.tx-steps li.did{color:var(--ink)}
+.tx-steps li.did::before{content:'✓ ';color:var(--g2)}
+.tx-steps li.x{border-color:var(--r);color:var(--r);background:#fdf3f2}
+.tx-steps li.skip{text-decoration:line-through;opacity:.6}
+.tx-log{font-weight:700;margin:8px 0}
+.tx-log.bad{color:var(--r)}
+.tx-log.good{color:var(--g2)}
+
+.org-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.org-grid .box{margin:0}
+.org-grid b{display:block}
+.org-grid small{color:var(--sl);font-size:13.5px}
+
+.ns-wrap{overflow-x:auto}
+.ns-wrap table.t td.nul{color:var(--sl);font-size:12px;background:#fbf6e6}
+.ns-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ns-docs pre{margin:0;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.55;white-space:pre-wrap}
+.ns-count{font-weight:700;margin-top:8px}
+
+.cq{border:1px solid var(--ln);border-radius:16px;padding:clamp(14px,2.4vw,24px);margin:18px 0;background:var(--bg)}
+.cq-stem{background:var(--pn);border-left:4px solid var(--g);border-radius:0 10px 10px 0;padding:10px 14px;margin:8px 0 12px}
+.cq-q{border-top:1px solid var(--ln);padding:10px 0}
+.cq-q p{margin:0 0 6px;font-weight:700}
+.cq-q p span{display:inline-block;min-width:28px;color:var(--g2)}
+.cq-a{background:var(--mint);border-radius:10px;padding:10px 14px;margin-top:6px}
+.cq-a p{font-weight:400;margin:0 0 6px}
+
+@media (prefers-reduced-motion:reduce){.tx-acc div{transition:none}}

@@ -89,11 +89,21 @@ export const chapters: Chapter[] = [
     desktop: true, lessons: []
   },
   {
-    id: 'database', no: 6, soon: true,
+    id: 'database', no: 6, desktop: true,
     en: 'Database management system', bn: 'ডেটাবেজ ম্যানেজমেন্ট সিস্টেম',
-    blurbEn: 'Tables, primary and foreign keys, relations, sorting, indexing, and real SQL queries on SQLite.',
-    blurbBn: 'টেবিল, প্রাইমারি ও ফরেন কি, রিলেশন, সর্টিং, ইনডেক্সিং এবং SQLite এ আসল SQL কোয়েরি।',
-    desktop: true, lessons: []
+    blurbEn: 'Board results, NID and bKash as databases: keys, relations, sorting, indexing, security, and real SQL on SQLite.',
+    blurbBn: 'বোর্ডের ফলাফল, NID ও বিকাশ দিয়ে ডেটাবেজ: কি, রিলেশন, সর্টিং, ইনডেক্সিং, নিরাপত্তা এবং SQLite এ আসল SQL।',
+    lessons: [
+      { id: 'intro', en: 'Database & DBMS', bn: 'ডেটাবেজ ও DBMS', C: n(() => import('./db/Intro')) },
+      { id: 'keys', en: 'Primary, composite & foreign keys', bn: 'প্রাইমারি, কম্পোজিট ও ফরেন কি', C: n(() => import('./db/Keys')) },
+      { id: 'relations', en: 'Database relations', bn: 'ডেটাবেজ রিলেশন', C: n(() => import('./db/Relations')) },
+      { id: 'sql', en: 'SQL queries', bn: 'SQL কোয়েরি', C: n(() => import('./db/Sql')) },
+      { id: 'sorting', en: 'Sorting & indexing', bn: 'সর্টিং ও ইনডেক্সিং', C: n(() => import('./db/SortIndex')) },
+      { id: 'security', en: 'Data security & encryption', bn: 'ডেটা নিরাপত্তা ও এনক্রিপশন', C: n(() => import('./db/Security')) },
+      { id: 'rdbms', en: 'RDBMS, organisations & ACID', bn: 'RDBMS, প্রতিষ্ঠানের ডেটাবেজ ও ACID', C: n(() => import('./db/Rdbms')) },
+      { id: 'nosql', en: 'NoSQL & big data', bn: 'NoSQL ও বিগ ডেটা', C: n(() => import('./db/NoSql')) },
+      { id: 'practice', en: 'Practice', bn: 'অনুশীলন', C: n(() => import('./db/Practice')) }
+    ]
   }
 ]
 

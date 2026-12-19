@@ -11,7 +11,7 @@ export default defineConfig({
       manifest: {
         name: 'HSC ICT',
         short_name: 'HSC ICT',
-        description: 'HSC ICT lessons, tools and practice: number systems, digital devices and web design.',
+        description: 'HSC ICT (Bangladesh) lessons, games and practice for all six chapters, in Bangla and English.',
         lang: 'bn',
         theme_color: '#ffffff',
         background_color: '#ffffff',
@@ -24,7 +24,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,woff2,wasm}'],
         navigateFallback: '/index.html'
       }
     })

@@ -791,3 +791,20 @@ svg.struct{width:100%;height:auto}
 .rush-c p{font-size:14.5px;margin:8px 0 0}
 .hero-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:460px}
 .hero-cta .btn{justify-content:center;text-align:center;padding:0 14px}
+
+/* chapter 6: SQL lab */
+.sq .ed{display:flex;flex-direction:column}
+.sq .pv-bar .btn{min-height:34px}
+.sq-out{border-top:1px solid var(--ln);padding:10px 14px;min-height:64px;background:var(--bg)}
+.sq-res{overflow-x:auto}
+.sq-res small{color:var(--sl);font-size:13px}
+.sq-res table.t{margin:0 0 6px}
+.sq-msg{color:var(--sl);font-size:14.5px}
+.sq-msg.ok{color:var(--g2);font-weight:700}
+.sq-msg.bad{color:var(--r);font:600 14px var(--mono);white-space:pre-wrap}
+.sq-null{color:var(--sl);font-size:12px}
+pre.sq-ro{margin:0;border:0;border-radius:0}
+.sq-schema{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.sq-schema .box{margin:0}
+.sq-schema ul{list-style:none;margin:6px 0;padding:0;font-size:14px}
+.sq-schema small{color:var(--sl);font-size:13px}
